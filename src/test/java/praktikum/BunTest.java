@@ -8,18 +8,31 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class BunTest {
 
-    @ParameterizedTest(name = "Булочка \"{0}\" стоит {1}")
+    @ParameterizedTest(name = "Название булочки: \"{0}\"")
     @CsvSource({
-            "black bun, 100",
-            "white bun, 200",
-            "red bun, 300",
-            "'', 0"
+            "black bun",
+            "white bun",
+            "red bun",
+            "''"
     })
-    @DisplayName("Конструктор сохраняет название и цену булочки")
-    void constructorShouldStoreNameAndPrice(String name, float price) {
-        Bun bun = new Bun(name, price);
+    @DisplayName("Конструктор сохраняет название булочки")
+    void constructorShouldStoreName(String name) {
+        Bun bun = new Bun(name, 100.0f);
 
         assertEquals(name, bun.getName());
+    }
+
+    @ParameterizedTest(name = "Цена булочки: {0}")
+    @CsvSource({
+            "100",
+            "200",
+            "300",
+            "0"
+    })
+    @DisplayName("Конструктор сохраняет цену булочки")
+    void constructorShouldStorePrice(float price) {
+        Bun bun = new Bun("black bun", price);
+
         assertEquals(price, bun.getPrice());
     }
 }

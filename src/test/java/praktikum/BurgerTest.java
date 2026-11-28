@@ -55,6 +55,28 @@ class BurgerTest {
     }
 
     @Test
+    @DisplayName("removeIngredient удаляет ингредиент по индексу")
+    void removeIngredientShouldRemoveIngredientByIndex() {
+        burger.addIngredient(sauce);
+        burger.addIngredient(filling);
+
+        burger.removeIngredient(0);
+
+        assertEquals(List.of(filling), burger.ingredients);
+    }
+
+    @Test
+    @DisplayName("moveIngredient перемещает ингредиент на новую позицию")
+    void moveIngredientShouldMoveIngredientToNewIndex() {
+        burger.addIngredient(sauce);
+        burger.addIngredient(filling);
+
+        burger.moveIngredient(0, 1);
+
+        assertEquals(List.of(filling, sauce), burger.ingredients);
+    }
+
+    @Test
     @DisplayName("getPrice складывает цену двух булочек и всех ингредиентов")
     void getPriceShouldSumBunAndIngredientPrices() {
         when(bun.getPrice()).thenReturn(BUN_PRICE);

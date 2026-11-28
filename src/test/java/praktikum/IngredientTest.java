@@ -13,9 +13,22 @@ class IngredientTest {
     @EnumSource(IngredientType.class)
     @DisplayName("Конструктор сохраняет тип ингредиента")
     void constructorShouldStoreType(IngredientType type) {
-        Ingredient ingredient = new Ingredient(type, "cutlet", 100.0f);
+        Ingredient ingredient = new Ingredient(type, "ingredient", 100.0f);
 
         assertEquals(type, ingredient.getType());
+    }
+
+    @ParameterizedTest(name = "{0}: \"{1}\"")
+    @CsvSource({
+            "SAUCE, hot sauce",
+            "FILLING, cutlet",
+            "SAUCE, ''"
+    })
+    @DisplayName("Конструктор сохраняет название ингредиента")
+    void constructorShouldStoreName(IngredientType type, String name) {
+        Ingredient ingredient = new Ingredient(type, name, 100.0f);
+
+        assertEquals(name, ingredient.getName());
     }
 
     @ParameterizedTest(name = "{0}: \"{1}\" за {2}")
@@ -24,11 +37,10 @@ class IngredientTest {
             "FILLING, cutlet, 200",
             "SAUCE, '', 0"
     })
-    @DisplayName("Конструктор сохраняет название и цену ингредиента")
-    void constructorShouldStoreNameAndPrice(IngredientType type, String name, float price) {
+    @DisplayName("Конструктор сохраняет цену ингредиента")
+    void constructorShouldStorePrice(IngredientType type, String name, float price) {
         Ingredient ingredient = new Ingredient(type, name, price);
 
-        assertEquals(name, ingredient.getName());
         assertEquals(price, ingredient.getPrice());
     }
 }
